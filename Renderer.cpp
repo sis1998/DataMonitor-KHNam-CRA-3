@@ -6,8 +6,10 @@ static void cls() { system("cls"); }
 
 static std::string currentTime() {
     std::time_t t = std::time(nullptr);
+    struct tm tm_buf;
+    localtime_s(&tm_buf, &t);
     char buf[32];
-    std::strftime(buf, sizeof(buf), "%H:%M:%S", std::localtime(&t));
+    std::strftime(buf, sizeof(buf), "%H:%M:%S", &tm_buf);
     return buf;
 }
 
